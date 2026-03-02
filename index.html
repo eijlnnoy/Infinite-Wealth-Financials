@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infinite Wealth Financials | YouTube Channel</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Dancing+Script:wght@700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --blue:#1A3A6B;--blue-dark:#0F2548;--blue-mid:#1E4080;
+    --yellow:#F5C400;--yellow-light:#FFD740;
+    --red:#CC0000;--red-bright:#FF0000;
+    --white:#FFFFFF;--off-white:#F4F8FF;
+    --text-dark:#0F2548;--text-gray:#4A5568;
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--off-white);color:var(--text-dark);font-family:'Nunito',sans-serif;overflow-x:hidden}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--blue-dark);display:flex;justify-content:space-between;align-items:center;padding:0 4rem;height:68px;box-shadow:0 2px 20px rgba(15,37,72,.5)}
+  .nav-logo{display:flex;align-items:center;gap:.75rem}
+  .nav-logo-text{font-family:'Bebas Neue',sans-serif;font-size:1.35rem;letter-spacing:.1em;color:var(--yellow);line-height:1}
+  .nav-logo-text span{color:#fff}
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7);text-decoration:none;transition:color .3s}
+  .nav-links a:hover{color:var(--yellow)}
+  .nav-yt{display:flex;align-items:center;gap:.5rem;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:.55rem 1.3rem;background:var(--red-bright);color:#fff;text-decoration:none;border-radius:4px;transition:all .3s}
+  .nav-yt:hover{background:#cc0000;transform:translateY(-1px)}
+
+  /* HERO */
+  .hero{min-height:100vh;background:var(--blue-dark);display:flex;align-items:center;position:relative;overflow:hidden;padding:8rem 4rem 5rem}
+  .hero-bg-circles{position:absolute;right:-80px;top:50%;transform:translateY(-50%);width:420px;height:620px;pointer-events:none}
+  .hc{position:absolute;border-radius:50%}
+  .hc1{inset:0;border:50px solid var(--yellow);clip-path:ellipse(58% 100% at 100% 50%);opacity:.85}
+  .hc2{inset:55px;border:38px solid var(--blue-mid);clip-path:ellipse(58% 100% at 100% 50%)}
+  .hc3{inset:115px;border:28px solid var(--yellow);clip-path:ellipse(58% 100% at 100% 50%);opacity:.55}
+  .hero-yt-badge{position:absolute;right:210px;top:50%;transform:translateY(-65%);width:120px;height:120px;background:var(--red-bright);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 12px rgba(255,0,0,.18);animation:pulse 2.5s ease-in-out infinite;z-index:2}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 12px rgba(255,0,0,.18)}50%{box-shadow:0 0 0 26px rgba(255,0,0,.07)}}
+  .hero-content{max-width:640px;position:relative;z-index:3}
+  .hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,0,0,.15);border:1px solid rgba(255,80,80,.3);padding:.4rem 1rem;border-radius:20px;margin-bottom:1.5rem;opacity:0;animation:fadeUp .9s ease .1s both}
+  .hero-badge span{font-size:.68rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#ff6b6b}
+  .hero-eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--yellow);margin-bottom:1rem;opacity:0;animation:fadeUp .9s ease .25s both}
+  .hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.2rem,7vw,5.8rem);line-height:1;letter-spacing:.03em;color:#fff;margin-bottom:.4rem;opacity:0;animation:fadeUp .9s ease .4s both}
+  .hero-title .accent{color:var(--yellow)}
+  .hero-title .red{color:#ff6b6b}
+  .hero-script{font-family:'Dancing Script',cursive;font-size:clamp(1.4rem,3vw,2.2rem);color:var(--yellow);margin-bottom:1.5rem;opacity:0;animation:fadeUp .9s ease .55s both}
+  .hero-tagline{font-size:1rem;font-weight:700;color:rgba(255,255,255,.85);margin-bottom:.75rem;opacity:0;animation:fadeUp .9s ease .65s both;font-style:italic}
+  .hero-body{font-size:.98rem;line-height:1.7;color:rgba(255,255,255,.65);margin-bottom:2rem;opacity:0;animation:fadeUp .9s ease .75s both}
+  .hero-stats{display:flex;gap:2rem;margin-bottom:2.5rem;opacity:0;animation:fadeUp .9s ease .85s both}
+  .hstat{text-align:center}
+  .hstat-num{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--yellow);line-height:1}
+  .hstat-lbl{font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.15em;color:rgba(255,255,255,.5);margin-top:.1rem}
+  .hero-actions{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp .9s ease .95s both}
+  .btn-red{padding:.9rem 2rem;background:var(--red-bright);color:#fff;font-weight:800;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border-radius:4px;display:inline-flex;align-items:center;gap:.5rem;transition:all .3s}
+  .btn-red:hover{background:#cc0000;transform:translateY(-2px)}
+  .btn-outline{padding:.9rem 2rem;border:2px solid rgba(255,255,255,.35);color:#fff;font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border-radius:4px;display:inline-flex;align-items:center;gap:.5rem;transition:all .3s}
+  .btn-outline:hover{border-color:var(--yellow);color:var(--yellow)}
+
+  /* CHANNEL INFO BAR */
+  .channel-bar{background:var(--yellow);padding:1.8rem 4rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+  .channel-info{display:flex;align-items:center;gap:1rem}
+  .channel-logo{width:56px;height:56px;border-radius:50%;background:var(--blue-dark);border:3px solid var(--blue-dark);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+  .channel-logo svg{width:36px;height:36px}
+  .channel-name{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.06em;color:var(--blue-dark)}
+  .channel-handle{font-size:.72rem;font-weight:700;color:rgba(15,37,72,.6);letter-spacing:.08em}
+  .channel-meta{display:flex;gap:2rem}
+  .cmeta{text-align:center}
+  .cmeta-num{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--blue-dark);line-height:1}
+  .cmeta-lbl{font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:rgba(15,37,72,.6)}
+  .channel-sub-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.6rem;background:var(--blue-dark);color:var(--yellow);font-weight:800;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border-radius:4px;transition:all .3s;white-space:nowrap}
+  .channel-sub-btn:hover{background:var(--blue-mid);transform:translateY(-1px)}
+
+  /* FEATURED VIDEOS */
+  .videos-section{padding:6rem 4rem;background:#fff}
+  .section-tag{font-size:.65rem;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--red-bright);margin-bottom:.75rem}
+  .section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,4vw,3rem);letter-spacing:.04em;color:var(--blue-dark);margin-bottom:.5rem;line-height:1.05}
+  .section-title span{color:var(--red-bright)}
+  .section-sub{font-size:.95rem;color:var(--text-gray);line-height:1.6;margin-bottom:3rem;max-width:580px}
+  .videos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.8rem}
+  .video-card{background:var(--off-white);border-radius:12px;overflow:hidden;border:1px solid rgba(26,58,107,.08);transition:all .3s;text-decoration:none;color:inherit;display:block}
+  .video-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(15,37,72,.12)}
+  .video-thumb{position:relative;background:var(--blue-dark);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .video-thumb-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+  .video-duration{position:absolute;bottom:.5rem;right:.5rem;background:rgba(0,0,0,.85);color:#fff;font-size:.7rem;font-weight:800;padding:.2rem .5rem;border-radius:3px}
+  .video-play{width:52px;height:52px;background:rgba(255,0,0,.9);border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:2;transition:all .3s}
+  .video-card:hover .video-play{background:var(--red-bright);transform:scale(1.1)}
+  .video-info{padding:1.2rem}
+  .video-title{font-size:.92rem;font-weight:800;color:var(--blue-dark);line-height:1.4;margin-bottom:.5rem}
+  .video-meta{font-size:.75rem;color:var(--text-gray);display:flex;gap:.75rem}
+  .video-views{display:flex;align-items:center;gap:.3rem}
+  .video-tag{display:inline-block;margin-top:.6rem;padding:.2rem .7rem;background:rgba(26,58,107,.08);border-radius:20px;font-size:.65rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-mid)}
+
+  /* ABOUT / MISSION */
+  .about-section{background:var(--blue-dark);padding:6rem 4rem}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;max-width:1100px;margin:0 auto}
+  .about-visual{position:relative;height:400px}
+  .about-card{position:absolute;background:rgba(255,255,255,.05);border:1px solid rgba(245,196,0,.25);border-radius:14px;padding:2rem}
+  .about-card-main{inset:0 60px 60px 0;display:flex;flex-direction:column;justify-content:center}
+  .about-card-accent{width:180px;height:140px;bottom:0;right:0;background:rgba(245,196,0,.08);border-color:rgba(245,196,0,.4);display:flex;align-items:center;justify-content:center;text-align:center}
+  .about-monogram{font-family:'Bebas Neue',sans-serif;font-size:4rem;color:rgba(245,196,0,.3);line-height:1}
+  .about-accent-label{font-family:'Dancing Script',cursive;font-size:1rem;color:var(--yellow);line-height:1.4}
+  .about-section .section-tag{color:var(--yellow)}
+  .about-section .section-title{color:#fff}
+  .about-section .section-title span{color:var(--yellow)}
+  .about-section .section-sub{color:rgba(255,255,255,.6)}
+  .about-list{list-style:none;margin-top:1.5rem}
+  .about-list li{display:flex;align-items:center;gap:.9rem;padding:.85rem 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:.88rem;color:rgba(255,255,255,.75)}
+  .about-list li:last-child{border-bottom:none}
+  .about-dot{width:8px;height:8px;border-radius:50%;background:var(--yellow);flex-shrink:0}
+  .aia-badge{display:inline-flex;align-items:center;gap:.6rem;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:.7rem 1.2rem;margin-top:1.5rem}
+  .aia-badge-text{font-size:.78rem;font-weight:700;color:rgba(255,255,255,.7)}
+  .aia-badge-text strong{color:var(--yellow);display:block;font-size:.85rem}
+
+  /* TOPICS COVERED */
+  .topics-section{background:var(--off-white);padding:6rem 4rem}
+  .topics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem;margin-top:3rem}
+  .topic-card{background:#fff;border:1px solid rgba(26,58,107,.1);border-radius:10px;padding:1.5rem 1.2rem;text-align:center;transition:all .3s;cursor:default}
+  .topic-card:hover{border-color:var(--yellow);transform:translateY(-3px);box-shadow:0 8px 24px rgba(15,37,72,.08)}
+  .topic-icon{font-size:2.2rem;margin-bottom:.8rem}
+  .topic-name{font-size:.85rem;font-weight:800;color:var(--blue-dark);line-height:1.3}
+
+  /* CTA */
+  .cta-section{background:var(--red-bright);padding:5rem 4rem;text-align:center;position:relative;overflow:hidden}
+  .cta-section::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent,transparent 12px,rgba(0,0,0,.04) 12px,rgba(0,0,0,.04) 24px)}
+  .cta-section h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,5vw,3.5rem);color:#fff;letter-spacing:.05em;margin-bottom:1rem;position:relative}
+  .cta-section p{color:rgba(255,255,255,.85);font-size:1rem;font-weight:600;margin-bottom:2.5rem;position:relative;max-width:520px;margin-left:auto;margin-right:auto}
+  .cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;position:relative}
+  .btn-white{padding:.9rem 2.2rem;background:#fff;color:var(--red-bright);font-weight:800;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-radius:4px;display:inline-flex;align-items:center;gap:.5rem;transition:all .3s}
+  .btn-white:hover{background:var(--yellow);color:var(--blue-dark);transform:translateY(-2px)}
+  .btn-outline-white2{padding:.9rem 2.2rem;border:2px solid rgba(255,255,255,.6);color:#fff;font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-radius:4px;display:inline-flex;align-items:center;gap:.5rem;transition:all .3s}
+  .btn-outline-white2:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+
+  /* FOOTER */
+  footer{background:var(--blue-dark);padding:2.5rem 4rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;border-top:3px solid var(--yellow)}
+  .footer-left{display:flex;flex-direction:column;gap:.3rem}
+  .footer-logo{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.1em;color:var(--yellow)}
+  .footer-handle{font-size:.7rem;font-weight:600;color:rgba(255,255,255,.4);letter-spacing:.15em;text-transform:uppercase}
+  .footer-links{display:flex;gap:1.5rem;flex-wrap:wrap}
+  .footer-links a{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45);text-decoration:none;transition:color .3s}
+  .footer-links a:hover{color:var(--yellow)}
+  .footer-copy{font-size:.7rem;color:rgba(255,255,255,.3)}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  @media(max-width:900px){
+    nav{padding:0 1.5rem}.nav-links{display:none}
+    .hero,.videos-section,.about-section,.topics-section,.cta-section{padding:4rem 1.5rem}
+    .channel-bar{padding:1.5rem;flex-direction:column;text-align:center}
+    .channel-meta{justify-content:center}
+    footer{padding:2rem 1.5rem;flex-direction:column;text-align:center}
+    .footer-links{justify-content:center}
+    .about-grid{grid-template-columns:1fr}
+    .about-visual{display:none}
+    .hero-bg-circles,.hero-yt-badge{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-text">Infinite <span>Wealth</span> Financials</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#videos">Videos</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#topics">Topics</a></li>
+    <li><a href="#subscribe">Subscribe</a></li>
+  </ul>
+  <a href="https://www.youtube.com/@infinitewealthfinancials" target="_blank" class="nav-yt">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+    Subscribe
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-circles">
+    <div class="hc hc1"></div>
+    <div class="hc hc2"></div>
+    <div class="hc hc3"></div>
+  </div>
+  <div class="hero-yt-badge">
+    <svg width="56" height="56" viewBox="0 0 24 24" fill="white"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="#ff6b6b"><circle cx="12" cy="12" r="10"/></svg>
+      <span>Now Streaming on YouTube</span>
+    </div>
+    <p class="hero-eyebrow">@infinitewealthfinancials</p>
+    <h1 class="hero-title">INFINITE <span class="accent">WEALTH</span><br>FINANCIALS</h1>
+    <div class="hero-script">Protecting the Dreams of Every Filipino Family</div>
+    <p class="hero-tagline">"Your trusted guide to insurance & financial freedom in the Philippines"</p>
+    <p class="hero-body">Learn everything about AIA Philippines products, insurance planning, wealth accumulation, and more — explained simply and clearly for every Filipino family.</p>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-num">12</div><div class="hstat-lbl">Subscribers</div></div>
+      <div class="hstat"><div class="hstat-num">32</div><div class="hstat-lbl">Videos</div></div>
+      <div class="hstat"><div class="hstat-num">AIA</div><div class="hstat-lbl">Affiliated</div></div>
+    </div>
+    <div class="hero-actions">
+      <a href="https://www.youtube.com/@infinitewealthfinancials" target="_blank" class="btn-red">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+        Visit Our Channel
+      </a>
+      <a href="https://www.linkedin.com/in/insurancepilipinas" target="_blank" class="btn-outline">Connect on LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<!-- CHANNEL BAR -->
+<div class="channel-bar reveal">
+  <div class="channel-info">
+    <div class="channel-logo">
+      <svg viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="18" fill="#1A3A6B" stroke="#F5C400" stroke-width="2"/>
+        <text x="20" y="26" text-anchor="middle" font-family="serif" font-size="14" fill="#F5C400" font-weight="bold">IW</text>
+      </svg>
+    </div>
+    <div>
+      <div class="channel-name">Infinite Wealth Financials</div>
+      <div class="channel-handle">@infinitewealthfinancials</div>
+    </div>
+  </div>
+  <div class="channel-meta">
+    <div class="cmeta"><div class="cmeta-num">12</div><div class="cmeta-lbl">Subscribers</div></div>
+    <div class="cmeta"><div class="cmeta-num">32</div><div class="cmeta-lbl">Videos</div></div>
+    <div class="cmeta"><div class="cmeta-num">160+</div><div class="cmeta-lbl">Total Views</div></div>
+  </div>
+  <a href="https://www.youtube.com/@infinitewealthfinancials" target="_blank" class="channel-sub-btn">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+    Subscribe on YouTube
+  </a>
+</div>
+
+<!-- FEATURED VIDEOS -->
+<section class="videos-section" id="videos">
+  <div class="reveal">
+    <div class="section-tag">Featured Videos</div>
+    <h2 class="section-title">WATCH OUR LATEST <span>CONTENT</span></h2>
+    <p class="section-sub">We break down complex insurance and financial products into simple, easy-to-understand videos — so every Filipino can make informed decisions for their family's future.</p>
+  </div>
+  <div class="videos-grid reveal">
+
+    <!-- VIDEO 1 -->
+    <a href="https://youtu.be/BpEvtzGk1PM" target="_blank" class="video-card">
+      <div class="video-thumb" style="background:linear-gradient(135deg,#cc0000,#8b0000)">
+        <div class="video-thumb-bg">
+          <div style="text-align:center;padding:1rem;z-index:1">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;color:#fff;letter-spacing:.05em;line-height:1.2;margin-bottom:.3rem">MOST FAQ'S OF</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:#FFD740;letter-spacing:.05em;line-height:1">AIA MED-ASSIST</div>
+            <div style="font-size:.7rem;color:rgba(255,255,255,.8);margin-top:.3rem">with AIA Vitality</div>
+          </div>
+        </div>
+        <div class="video-play">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+        </div>
+        <div class="video-duration">16:43</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">Most FAQs of AIA Med-Assist powered with AIA Vitality</div>
+        <div class="video-meta">
+          <span class="video-views">&#128065; 52 views</span>
+          <span>&#183; 1 year ago</span>
+        </div>
+        <span class="video-tag">Health Insurance</span>
+      </div>
+    </a>
+
+    <!-- VIDEO 2 -->
+    <a href="https://youtu.be/VTebzO__TrQ" target="_blank" class="video-card">
+      <div class="video-thumb" style="background:linear-gradient(135deg,#1A3A6B,#0F2548)">
+        <div class="video-thumb-bg">
+          <div style="text-align:center;padding:1rem;z-index:1">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#fff;letter-spacing:.05em;line-height:1.2">AIA CRITICAL</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:#FFD740;letter-spacing:.05em;line-height:1">PROTECT 100</div>
+            <div style="font-size:.75rem;color:rgba(255,255,255,.75);margin-top:.3rem">Get 100% out of life</div>
+          </div>
+        </div>
+        <div class="video-play">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+        </div>
+        <div class="video-duration">18:28</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">AIA Critical Protect 100 Plan Details Simplified</div>
+        <div class="video-meta">
+          <span class="video-views">&#128065; 73 views</span>
+          <span>&#183; 2 years ago</span>
+        </div>
+        <span class="video-tag">Critical Illness</span>
+      </div>
+    </a>
+
+    <!-- VIDEO 3 -->
+    <a href="https://youtu.be/NWJvg8hropc" target="_blank" class="video-card">
+      <div class="video-thumb" style="background:linear-gradient(135deg,#2d5a27,#1a3a18)">
+        <div class="video-thumb-bg">
+          <div style="text-align:center;padding:1rem;z-index:1">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;color:#fff;letter-spacing:.05em;line-height:1.2">SIMPLIFIED FEATURES</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:#FFD740;letter-spacing:.05em;line-height:1">FUTURE SCHOLAR</div>
+            <div style="font-size:.7rem;color:rgba(255,255,255,.8);margin-top:.3rem">Education Plan</div>
+          </div>
+        </div>
+        <div class="video-play">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+        </div>
+        <div class="video-duration">3:49</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">Simplified Features and Benefits of Future Scholar</div>
+        <div class="video-meta">
+          <span class="video-views">&#128065; 35 views</span>
+          <span>&#183; 1 year ago</span>
+        </div>
+        <span class="video-tag">Education Planning</span>
+      </div>
+    </a>
+
+    <!-- VIDEO 4 -->
+    <a href="https://youtu.be/d1zqVfDnNwc" target="_blank" class="video-card">
+      <div class="video-thumb" style="background:linear-gradient(135deg,#7b2d8b,#4a1a5e)">
+        <div class="video-thumb-bg">
+          <div style="text-align:center;padding:1rem;z-index:1">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;color:#fff;letter-spacing:.05em;line-height:1.2">AIA PHILIPPINES</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:#FFD740;letter-spacing:.05em;line-height:1">FINANCIAL PLANNING</div>
+            <div style="font-size:.7rem;color:rgba(255,255,255,.8);margin-top:.3rem">Wealth &amp; Protection</div>
+          </div>
+        </div>
+        <div class="video-play">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+        </div>
+        <div class="video-duration">&#9654; Watch</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">AIA Philippines Financial Planning Guide</div>
+        <div class="video-meta">
+          <span class="video-views">&#128065; Watch Now</span>
+          <span>&#183; Latest</span>
+        </div>
+        <span class="video-tag">Wealth Planning</span>
+      </div>
+    </a>
+
+  </div>
+
+  <div style="text-align:center;margin-top:3rem">
+    <a href="https://www.youtube.com/@infinitewealthfinancials" target="_blank" class="btn-red" style="display:inline-flex">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+      View All 32 Videos
+    </a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-grid">
+    <div class="reveal">
+      <div class="section-tag">About the Channel</div>
+      <h2 class="section-title">WHO WE <span>ARE</span></h2>
+      <p class="section-sub">Welcome to Infinite Wealth Financials — your go-to YouTube channel for everything about insurance and financial planning in the Philippines.</p>
+      <ul class="about-list">
+        <li><div class="about-dot"></div>Simplifying AIA Philippines insurance products for everyday Filipinos</li>
+        <li><div class="about-dot"></div>Honest, clear breakdowns of plan features, benefits, and costs</li>
+        <li><div class="about-dot"></div>Helping families protect their health, wealth, and future</li>
+        <li><div class="about-dot"></div>Covering life insurance, health plans, education, and retirement</li>
+        <li><div class="about-dot"></div>Growing library of 32 informative financial education videos</li>
+      </ul>
+      <div class="aia-badge">
+        <svg width="28" height="28" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" fill="#F5C400"/><text x="20" y="26" text-anchor="middle" font-family="serif" font-size="13" fill="#0F2548" font-weight="bold">AIA</text></svg>
+        <div class="aia-badge-text">
+          <strong>AIA Philippines Affiliated</strong>
+          Authorized Insurance Partner
+        </div>
+      </div>
+    </div>
+    <div class="about-visual reveal">
+      <div class="about-card about-card-main">
+        <div style="font-family:'Dancing Script',cursive;font-size:1.3rem;color:var(--yellow);margin-bottom:1rem">"Protecting the Dreams of<br>Every Filipino Family"</div>
+        <div style="font-size:.85rem;color:rgba(255,255,255,.6);line-height:1.6">We believe every Filipino deserves access to clear, honest financial information so they can protect what matters most.</div>
+      </div>
+      <div class="about-card about-card-accent">
+        <div>
+          <div class="about-monogram">IWF</div>
+          <div class="about-accent-label">Infinite<br>Wealth</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOPICS -->
+<section class="topics-section" id="topics">
+  <div class="reveal" style="text-align:center;max-width:600px;margin:0 auto">
+    <div class="section-tag" style="color:var(--red-bright)">What We Cover</div>
+    <h2 class="section-title">TOPICS ON <span style="color:var(--red-bright)">OUR CHANNEL</span></h2>
+    <p class="section-sub" style="margin:0 auto">From health insurance FAQs to education planning — we cover the financial topics Filipinos need most.</p>
+  </div>
+  <div class="topics-grid reveal">
+    <div class="topic-card"><div class="topic-icon">&#127973;</div><div class="topic-name">AIA Med-Assist &amp; Health Plans</div></div>
+    <div class="topic-card"><div class="topic-icon">&#129352;</div><div class="topic-name">Critical Illness Coverage</div></div>
+    <div class="topic-card"><div class="topic-icon">&#127891;</div><div class="topic-name">Future Scholar Education Plan</div></div>
+    <div class="topic-card"><div class="topic-icon">&#128200;</div><div class="topic-name">Wealth Accumulation</div></div>
+    <div class="topic-card"><div class="topic-icon">&#127807;</div><div class="topic-name">Retirement Planning</div></div>
+    <div class="topic-card"><div class="topic-icon">&#128737;</div><div class="topic-name">Life Insurance Basics</div></div>
+    <div class="topic-card"><div class="topic-icon">&#128176;</div><div class="topic-name">Financial Freedom Tips</div></div>
+    <div class="topic-card"><div class="topic-icon">&#10067;</div><div class="topic-name">Insurance FAQs Answered</div></div>
+  </div>
+</section>
+
+<!-- CTA / SUBSCRIBE -->
+<section class="cta-section" id="subscribe">
+  <h2>SUBSCRIBE &amp; NEVER MISS A VIDEO</h2>
+  <p>Join our growing community of Filipinos learning to protect their families and build lasting wealth — one video at a time.</p>
+  <div class="cta-btns">
+    <a href="https://www.youtube.com/@infinitewealthfinancials" target="_blank" class="btn-white">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+      Subscribe on YouTube
+    </a>
+    <a href="https://www.linkedin.com/in/insurancepilipinas" target="_blank" class="btn-outline-white2">
+      Connect on LinkedIn
+    </a>
+    <a href="mailto:quotation@insurancepilipinas.com" class="btn-outline-white2">
+      &#9993; Get a Free Quote
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <div class="footer-logo">Infinite Wealth Financials</div>
+    <div class="footer-handle">@infinitewealthfinancials &nbsp;&#183;&nbsp; AIA Philippines Affiliated</div>
+  </div>
+  <div class="footer-links">
+    <a href="https://www.youtube.com/@infinitewealthfinancials" target="_blank">YouTube</a>
+    <a href="https://www.linkedin.com/in/insurancepilipinas" target="_blank">LinkedIn</a>
+    <a href="https://www.instagram.com/insurancepilipinas" target="_blank">Instagram</a>
+    <a href="https://www.tiktok.com/@insurepilipinas" target="_blank">TikTok</a>
+    <a href="mailto:quotation@insurancepilipinas.com">Email Us</a>
+  </div>
+  <div class="footer-copy">&#169; 2025 Infinite Wealth Financials. Philippines.</div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
